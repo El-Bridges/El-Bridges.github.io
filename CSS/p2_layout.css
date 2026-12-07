@@ -1,0 +1,508 @@
+@charset "utf-8";
+
+@import "Fonts.css";
+
+html {
+
+	background-color: black;
+
+}
+
+
+/* Header Layout */
+
+header {
+
+	display: grid;
+	grid-template-columns: 120px 2.5fr 120px 120px 150px;
+	height: 100px;
+	border-bottom: 5px white solid;
+	justify-content: center;
+
+}
+
+div#title {
+
+	font-size: xx-large;
+	font-family: 'Comic Sans MS', cursive;
+	border-left: 5px white solid;
+	height: 100px;
+
+}
+
+#link1,
+#home,
+#crulink {
+
+	background-color: black;
+	font-family: 'Comic Sans MS', cursive;
+	justify-content: center;
+	display: flex;
+	height: 100px;
+	width: 100%;
+	align-items: center;
+	border-left: 5px white solid;
+	border-right: 5px white solid;
+
+}
+
+
+#link1:hover,
+#home:hover,
+#crulink:hover {
+
+	color: red;
+
+}
+
+#link1,
+#home {
+
+	font-size: large;
+
+}
+
+#crulink {
+
+	text-align: center;
+	font-size: medium;
+	font-family: "Crusaders Gothic Transparent", serif;
+
+}
+
+a {
+
+	color: white;
+	text-decoration: none;
+
+}
+
+
+/* Body Layout */
+
+body {
+
+	margin: 0;
+	padding: 0;
+
+}
+
+aside#divider {
+
+	left: 0;
+	top: 0;
+	width: 100px;
+	border-right: 5px white solid;
+	height: 100%;
+
+}
+
+
+p {
+
+	color: white;
+
+}
+
+h1 {
+
+	color:white;
+	font-size: 0.9em;
+	font-weight: normal;
+
+}
+
+/* Table Styles */
+aside#table {
+	clear: both;
+	margin-top: 0px;
+	margin-right: 20px;
+}
+
+aside#table table {
+	border-collapse: collapse;
+	color: white;
+	background-color: black;
+	border: 2px solid white;
+}
+
+aside#table th,
+aside#table td {
+	border: 1px solid white;
+	padding: 6px 10px;
+	text-align: center;
+		font-family: 'Comic Sans MS', cursive;
+}
+
+/* Content styles */
+
+#content-area {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 20px;
+	padding: 20px;
+}
+
+#left-image {
+	flex: 1;
+	max-width: 300px;
+	margin: 0;
+	border: 2px solid white;
+	background-color: black;
+}
+
+#left-image img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+#left-image figcaption {
+	color: white;
+	text-align: center;
+	padding: 8px;
+	font-family: 'Comic Sans MS', cursive;
+	border-top: 1px solid white;
+}
+
+
+#bio {
+	flex: 1.5;
+	color: white;
+	border: 2px solid white;
+	padding: 20px;
+	background-color: black;
+	line-height: 1.6;
+		font-family: 'Comic Sans MS', cursive;
+}
+
+#bio h2 {
+	margin-top: 0;
+	border-bottom: 1px solid white;
+	padding-bottom: 8px;
+}
+
+#table {
+	flex: 1.5;
+}
+
+/* Form Stuffs */
+
+#contact-form {
+	border: 2px solid white;
+	background-color: black;
+	color: white;
+	padding: 15px 20px;
+	margin-top: 20px;
+		font-family: 'Comic Sans MS', cursive;
+}
+
+#contact-form h2 {
+	margin-top: 0;
+	margin-bottom: 12px;
+	border-bottom: 1px solid white;
+	padding-bottom: 5px;
+}
+
+.form-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+.form-group {
+	margin-bottom: 12px;
+		font-family: 'Comic Sans MS', cursive;
+}
+
+.form-group p {
+	margin: 0 0 5px 0;
+	font-weight: bold;
+	
+}
+
+/* Input fields & Textarea */
+#contact-form input[type="text"],
+#contact-form input[type="email"],
+#contact-form input[type="tel"],
+#contact-form textarea {
+	background-color: #111;
+	color: white;
+	border: 1px solid white;
+	padding: 5px 8px;
+	font-family: 'Comic Sans MS', cursive;
+}
+
+#contact-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	margin-top: 5px;
+	resize: vertical;
+		font-family: 'Comic Sans MS', cursive;
+}
+
+/* Submit & Reset Buttons */
+.form-buttons {
+	display: flex;
+	gap: 10px;
+}
+
+#contact-form input[type="submit"],
+#contact-form input[type="reset"] {
+	background-color: black;
+	color: white;
+	border: 2px solid white;
+	padding: 6px 16px;
+	font-family: 'Comic Sans MS', cursive;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+#contact-form input[type="submit"]:hover,
+#contact-form input[type="reset"]:hover {
+	background-color: white;
+	color: black;
+}
+
+/* Spinny Kitty Cube */
+
+
+div#cube {
+	position: relative;
+	top: 30px;
+	left: 30px;
+	width: 40px;
+	height: 40px;
+	perspective: 2000px;
+	transform: rotateX(24deg) rotateY(40deg);
+	transform-style: preserve-3d;
+}
+
+div#cube img {
+	display: block;
+	width: 40px;
+	height: 40px;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+}
+
+
+
+@keyframes moveFront {
+	0% {
+		transform: translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveBack {
+	0% {
+		transform: rotateY(0deg) translate3d(0px, 0px, 0px)
+	}
+
+	100% {
+		transform: rotateY(180deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveBottom {
+	0% {
+		transform: rotateX(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateX(-90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveLeft {
+	0% {
+		transform: rotateY(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateY(-90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveRight {
+	0% {
+		transform: rotateY(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateY(90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveTop {
+	0% {
+		transform: rotateX(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateX(90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes spinCube {
+
+	0% {
+		transform: rotateX(24deg) rotateY(40deg);
+	}
+
+	50% {
+		transform: rotateX(204deg) rotateY(220deg);
+	}
+
+	100% {
+		transform: rotateX(384deg) rotateY(400deg);
+	}
+
+}
+
+#faceFront {
+
+	animation-name: moveFront;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceBack {
+
+	animation-name: moveBack;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceBottom {
+
+	animation-name: moveBottom;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceLeft {
+
+	animation-name: moveLeft;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceTop {
+
+	animation-name: moveTop;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceRight {
+
+	animation-name: moveRight;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#cube {
+
+	animation: spinCube 2s 3s linear infinite;
+
+}
+
+/* Mobile Style */
+
+@media only screen and (max-width: 768px) {
+
+	div#title,
+	div#box,
+	aside#divider {
+		display: none;
+	}
+
+	header {
+		grid-template-columns: repeat(3, 1fr);
+		height: 70px;
+	}
+
+	#link1,
+	#home,
+	#crulink {
+		height: 70px;
+		border-left: none;
+		border-right: 3px solid white;
+		box-sizing: border-box;
+	}
+
+	#crulink {
+		border-right: none;
+	}
+
+	#content-area {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 16px;
+		padding: 15px;
+	}
+
+	#left-image {
+		display: none;
+	}
+
+	#bio,
+	aside#table,
+	#contact-form {
+		flex: none;
+		width: 100%;
+		margin: 0;
+		box-sizing: border-box;
+	}
+
+	aside#table {
+		overflow-x: auto;
+	}
+
+	aside#table table {
+		width: 100%;
+		font-size: 0.85rem;
+	}
+
+	aside#table th,
+	aside#table td {
+		padding: 6px 4px;
+	}
+
+	.form-row {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 6px;
+	}
+
+	.form-row input {
+		width: 100%;
+		box-sizing: border-box;
+		margin-bottom: 6px;
+	}
+
+	.form-buttons {
+		flex-direction: column;
+	}
+
+	#contact-form input[type="submit"],
+	#contact-form input[type="reset"] {
+		width: 100%;
+	}
+}

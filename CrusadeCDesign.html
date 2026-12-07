@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crusaders</title>
+    <link rel="stylesheet" href="CSS/Crusade.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html"><img src="Images/CrusadersLogo.png" alt="Crusaders"></a>
+        <a href="CrusadeCDesign.html">CHARACTER DESIGNS</a>
+        <a href="CrusadersNovel.html">NOVEL</a>
+        <a href="CrusadersTrailer.html">TRAILER</a>
+    </header>
+
+    <main class="grid-container">
+        <div class="card" data-description="Dai'chi, the main protagonist. He is an arrogant, immensely powerful warrior who has lived for thousands of years and grown bored from having no real challengers. 
+            until he makes the choice to join the Crusaders. He has one red and one black eye, uses fire-based sword techniques (Blade Demon Style), and wields a distinctive
+            yellow and black katana called the Starflame Blade. He's highly proficient in hand-to-hand combat, stealth attacks, and swordsmanship. His fundementals in swordplay are lacking however.
+            Additionally, he's a Mysterio — an ancient, near-extinct race.">
+            <div class="card-images">
+                <img src="Images/Dai'chi1.jpeg" alt="Character 1">
+                <img src="Images/Daichi_Season_2.png" alt="Character 1">
+            </div>
+            <p>Dai'chi Munakata - Season 2</p>
+        </div>
+
+        <div class="card" data-description="Jesse, what he currently goes by, is the deuteragonist of APiH. He is the strongest character within the series, being capable of fighting all
+         of the crusaders at the same time with ease. He shows the limits of what is capable in the series when a character reaches the highest level of mastery possible, perfection. 
+         He is highly calculated when he fights with every movement he does being analysed. He is currently the only character capable of consistently casting magic without a magic 
+         circle and without incantations. Married to Lilith. His goals are completely unknown">
+            <div class="card-images">
+                <img src="Images/Jesse.png" alt="Character 2">
+            </div>
+            <p>"Jesse" - Season 1-2</p>
+        </div>
+
+        <div class="card" data-description="The founder of the Crusaders. A towering, unhinged alcoholic who is simultaneously one of the most terrifying fighters alive. 
+        He suffers from severe memory loss, narcolepsy, and Alzheimer's, but is devastatingly powerful. He wields a weapon called Skull Cleaver and keeps a bone dragon as a pet.
+">
+            <div class="card-images">
+                <img src="Images/Satoshi.jpg" alt="Character 3">
+            </div>
+            <p>Satoshi Aidesa - Season 2</p>
+        </div>
+
+        <div class="card" data-description=" A Green Paladin who initially shows up to confront the Crusaders over his destroyed plushies (which Jesse had been bulk-buying). 
+        He ends up joining the group. He's from a video game world and can use save/load abilities, but is significantly weaker than the others and is frequently the butt of the joke.">
+            <div class="card-images">
+                <img src="Images/Krytheous.png" alt="Character 4">
+            </div>
+            <p>Krytheous - Season 1</p>
+        </div>
+
+        <div class="card" data-description="Iori, the current leader of the Crusaders. After being used as a host for a crazed scientist's dead wife, she became The Shadow Queen, 
+        manipulating the shadows. She’s a skilled fighter and works as an engineer on the side of being the leader. She has little patience when it comes to her members. 
+        She takes her role in the Crusaders seriously, doing what she can to fit in and maintain order. She respects the rest of her crew equally (Krytheous less than the rest), and views
+        each of them valuable in their own ways.">
+            <div class="card-images">
+                <img src="Images/Iori.png" alt="Character 5">
+            </div>
+            <p>Iori Tsukumo - Season 1-2</p>
+        </div>
+
+        <div class="card" data-description="Joshua is one of the most recent members to the crusaders, he is the weakest among the crusaders. 
+        However, due to his high BIQ and high mastery of his skills and magic, he is able to keep up with the stronger crusaders such as Satoshi.">
+            <div class="card-images">
+                <img src="Images/Joshua.png" alt="Character 6">
+            </div>
+            <p>Joshua Shēnyuān - Season 1-2</p>
+        </div>
+
+        <div class="card" data-description=" Lily is one of the strongest members in the crusaders. She has the ability to copy any skill that was granted to a person by the system. 
+        Due to this, she is one of the best one on one fighters, but is bad against large groups. Married to Jesse">
+            <div class="card-images"></div>
+            <p>Lilith - No Design Yet</p>
+        </div>
+
+        <div class="card" data-description="He's the Time King and the co-leader of the Crusaders. Strong Mage. idc about him, hence why there is no design.">
+            <div class="card-images"></div>
+            <p>Aevum - No Design Yet</p>
+        </div>
+    </main>
+
+    <div id="character-tooltip"></div>
+
+    <footer>&copy; 2026 CRUSADERS. All rights reserved.</footer>
+
+    <script>
+        const tooltip = document.getElementById('character-tooltip');
+        const cards = document.querySelectorAll('.card');
+
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const desc = card.getAttribute('data-description');
+                if (desc) {
+                    tooltip.textContent = desc;
+                    tooltip.style.display = 'block';
+                }
+            });
+
+            card.addEventListener('mousemove', (e) => {
+                const offset = 15; // Distance from cursor in pixels
+                let x = e.clientX + offset;
+                let y = e.clientY + offset;
+
+                // Prevent the box from going off the right or bottom edge of the screen
+                const tooltipRect = tooltip.getBoundingClientRect();
+                if (x + tooltipRect.width > window.innerWidth) {
+                    x = e.clientX - tooltipRect.width - offset;
+                }
+                if (y + tooltipRect.height > window.innerHeight) {
+                    y = e.clientY - tooltipRect.height - offset;
+                }
+
+                tooltip.style.left = `${x}px`;
+                tooltip.style.top = `${y}px`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                tooltip.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,349 @@
+@charset "utf-8";
+
+@import "Fonts.css";
+
+html {
+
+	background-color: black;
+
+}
+
+
+/* Header Layout */
+
+header {
+
+	display: grid;
+	grid-template-columns: 120px 2.5fr 120px 120px 150px;
+	height: 100px;
+	border-bottom: 5px white solid;
+	justify-content: center;
+
+}
+
+div#title {
+
+	font-size: xx-large;
+	font-family: 'Comic Sans MS', cursive;
+	border-left: 5px white solid;
+	height: 100px;
+
+}
+
+#link1,
+#home,
+#crulink {
+
+	background-color: black;
+	font-family: 'Comic Sans MS', cursive;
+	justify-content: center;
+	display: flex;
+	height: 100px;
+	width: 100%;
+	align-items: center;
+	border-left: 5px white solid;
+	border-right: 5px white solid;
+
+}
+
+
+#link1:hover,
+#home:hover,
+#crulink:hover {
+
+	color: red;
+
+}
+
+#link1,
+#home {
+
+	font-size: large;
+
+}
+
+#crulink {
+
+	text-align: center;
+	font-size: medium;
+	font-family: "Crusaders Gothic Transparent", serif;
+
+}
+
+a {
+
+	color: white;
+	text-decoration: none;
+
+}
+
+
+/* Body Layout */
+
+body {
+
+	margin: 0;
+	padding: 0;
+
+}
+
+aside {
+
+	left: 0;
+	top: 0;
+	width: 100px;
+	border-right: 5px white solid;
+	height: 100%;
+
+}
+
+
+img#aidenImage {
+
+	display: block;
+	position: relative;
+	width: 25%;
+	height: 25%;
+
+}
+
+p {
+
+	color: white;
+
+}
+
+h1 {
+
+	color:white;
+	font-size: 0.9em;
+	font-weight: normal;
+
+}
+
+#first {
+
+	margin-left: 100px;
+
+}
+
+.resume-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(max(260px, calc((100% - 40px) / 3)), 1fr));
+	gap: 20px;
+	padding: 25px;
+	color: white;
+	font-family: Georgia, serif;
+}
+
+.resume-box {
+	border: 2px solid white;
+	padding: 20px;
+	background-color: black;
+	box-sizing: border-box;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+
+
+.resume-box h2 {
+	margin-top: 0;
+	margin-bottom: 12px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid white;
+	font-size: 1.3rem;
+	font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
+}
+
+.resume-box p {
+	margin: 6px 0;
+	line-height: 1.5;
+}
+
+.resume-box ul {
+	margin: 0;
+	padding-left: 20px;
+	line-height: 1.6;
+}
+
+
+/* Spinny Kitty Cube */
+
+
+div#cube {
+	position: relative;
+	top: 30px;
+	left: 30px;
+	width: 40px;
+	height: 40px;
+	perspective: 2000px;
+	transform: rotateX(24deg) rotateY(40deg);
+	transform-style: preserve-3d;
+}
+
+div#cube img {
+	display: block;
+	width: 40px;
+	height: 40px;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+}
+
+
+
+@keyframes moveFront {
+	0% {
+		transform: translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveBack {
+	0% {
+		transform: rotateY(0deg) translate3d(0px, 0px, 0px)
+	}
+
+	100% {
+		transform: rotateY(180deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveBottom {
+	0% {
+		transform: rotateX(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateX(-90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveLeft {
+	0% {
+		transform: rotateY(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateY(-90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveRight {
+	0% {
+		transform: rotateY(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateY(90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes moveTop {
+	0% {
+		transform: rotateX(0deg) translate3d(0px, 0px, 0px);
+	}
+
+	100% {
+		transform: rotateX(90deg) translate3d(0px, 0px, 20px);
+	}
+}
+
+@keyframes spinCube {
+
+	0% {
+		transform: rotateX(24deg) rotateY(40deg);
+	}
+
+	50% {
+		transform: rotateX(204deg) rotateY(220deg);
+	}
+
+	100% {
+		transform: rotateX(384deg) rotateY(400deg);
+	}
+
+}
+
+#faceFront {
+
+	animation-name: moveFront;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceBack {
+
+	animation-name: moveBack;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceBottom {
+
+	animation-name: moveBottom;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceLeft {
+
+	animation-name: moveLeft;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceTop {
+
+	animation-name: moveTop;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#faceRight {
+
+	animation-name: moveRight;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+
+}
+
+#cube {
+
+	animation: spinCube 2s 3s linear infinite;
+
+}
+
+/* Mobile Style */
+
+@media only screen and (max-width: 500px) {
+
+	div#title,
+	div#box {
+
+		display: none;
+
+	}
+
+	header {
+
+		grid-template-columns: 1fr 1fr 1fr;
+
+	}
+
+	#home {
+
+		border: none;
+
+	}
+
+}
